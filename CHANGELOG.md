@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the BenQ / Optoma (série/IP) integration, created from the Gladys JavaScript template.
+- First version of the BenQ / Optoma (série/IP) integration: local control (TCP) of BenQ and Optoma projectors, with power, picture mute, input and lamp hours.
+- Scene triggers (power changed, input changed, projector unreachable), scene actions (set power, select input, refresh status) and a dashboard widget.
+- Connection test in the Configuration screen; documentation and manifest in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` was checked against the latest release (0.16.1): no upgrade needed.
+
+### Removed
+
+- The demonstration devices, weather driver and demo scenes/widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-benq-optoma-serie-ip/commits/main

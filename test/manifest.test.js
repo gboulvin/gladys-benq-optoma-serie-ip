@@ -30,7 +30,7 @@ const allFields = [
 ];
 
 // Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const REGISTRY_LEVEL_ACTIONS = [];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -201,4 +201,22 @@ test('field placeholders are multi-language objects', () => {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
+});
+
+test('the integration is local only, with every text in en, fr, de and es', () => {
+  assert.deepEqual(manifest.transports, ['local']);
+  const missing = [];
+  const walk = (node, path) => {
+    if (Array.isArray(node)) return node.forEach((n, i) => walk(n, `${path}[${i}]`));
+    if (node && typeof node === 'object') {
+      if ('en' in node) {
+        for (const lang of ['fr', 'de', 'es']) if (!node[lang]) missing.push(`${path}.${lang}`);
+        return undefined;
+      }
+      return Object.entries(node).forEach(([k, v]) => walk(v, `${path}.${k}`));
+    }
+    return undefined;
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
 });
