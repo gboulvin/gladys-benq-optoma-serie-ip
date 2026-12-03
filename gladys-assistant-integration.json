@@ -3,176 +3,530 @@
   "type": "device",
   "name": "BenQ / Optoma (série/IP)",
   "description": {
-    "en": "Vidéoprojecteurs BenQ et Optoma",
-    "fr": "Intégration BenQ / Optoma (série/IP) pour Gladys Assistant.",
-    "de": "BenQ / Optoma (série/IP)-Integration für Gladys Assistant.",
-    "es": "Integración de BenQ / Optoma (série/IP) para Gladys Assistant."
+    "en": "Control BenQ and Optoma projectors over the local network",
+    "fr": "Pilotez vos vidéoprojecteurs BenQ et Optoma en réseau local",
+    "de": "Steuern Sie BenQ- und Optoma-Beamer im lokalen Netzwerk",
+    "es": "Controle proyectores BenQ y Optoma desde la red local"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-benq-optoma-serie-ip:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-benq-optoma-serie-ip/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
+      "description": {
+        "en": "Enable network control on the projector (or plug a serial-to-Ethernet bridge on its RS-232 port), then enter its address below.",
+        "fr": "Activez le contrôle réseau du vidéoprojecteur (ou branchez un pont série-Ethernet sur son port RS-232), puis saisissez son adresse ci-dessous.",
+        "de": "Aktivieren Sie die Netzwerksteuerung des Projektors (oder schließen Sie eine Seriell-Ethernet-Bridge an den RS-232-Port an) und geben Sie unten die Adresse ein.",
+        "es": "Active el control por red del proyector (o conecte un puente serie-Ethernet a su puerto RS-232) e indique su dirección abajo."
+      }
+    },
+    {
+      "key": "brand",
+      "type": "select",
+      "label": {
+        "en": "Brand",
+        "fr": "Marque",
+        "de": "Marke",
+        "es": "Marca"
+      },
+      "required": true,
+      "default": "optoma",
+      "options": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "value": "optoma",
+          "label": {
+            "en": "Optoma",
+            "fr": "Optoma",
+            "de": "Optoma",
+            "es": "Optoma"
+          }
+        },
+        {
+          "value": "benq",
+          "label": {
+            "en": "BenQ",
+            "fr": "BenQ",
+            "de": "BenQ",
+            "es": "BenQ"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Address",
+        "fr": "Adresse",
+        "de": "Adresse",
+        "es": "Dirección"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "IP address or host name of the projector (or of its serial bridge).",
+        "fr": "Adresse IP ou nom d'hôte du vidéoprojecteur (ou de son pont série).",
+        "de": "IP-Adresse oder Hostname des Projektors (oder seiner Seriell-Bridge).",
+        "es": "Dirección IP o nombre de host del proyector (o de su puente serie)."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "TCP port",
+        "fr": "Port TCP",
+        "de": "TCP-Port",
+        "es": "Puerto TCP"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "23 for Optoma; BenQ serial bridges usually use 8000.",
+        "fr": "23 pour Optoma ; les ponts série BenQ utilisent souvent 8000.",
+        "de": "23 für Optoma; BenQ-Seriell-Bridges nutzen meist 8000.",
+        "es": "23 para Optoma; los puentes serie de BenQ suelen usar 8000."
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "default": 23,
+      "min": 1,
+      "max": 65535
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "projector_id",
+      "type": "number",
+      "label": {
+        "en": "Optoma projector ID",
+        "fr": "ID du projecteur Optoma",
+        "de": "Optoma-Projektor-ID",
+        "es": "ID del proyector Optoma"
+      },
+      "description": {
+        "en": "Optoma only: the projector ID set in its menu (0 by default).",
+        "fr": "Optoma uniquement : l'ID réglé dans son menu (0 par défaut).",
+        "de": "Nur Optoma: die im Menü eingestellte Projektor-ID (Standard 0).",
+        "es": "Solo Optoma: el ID configurado en su menú (0 por defecto)."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 0,
+      "min": 0,
+      "max": 99
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the projector is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du vidéoprojecteur, en secondes (une minute minimum).",
+        "de": "Wie oft der Projektor gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del proyector, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "power_changed",
+      "label": {
+        "en": "Projector switched on or off",
+        "fr": "Vidéoprojecteur allumé ou éteint",
+        "de": "Projektor ein- oder ausgeschaltet",
+        "es": "Proyector encendido o apagado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The projector changed power state (e.g. with its remote control).",
+        "fr": "Le vidéoprojecteur a changé d'état (par exemple avec sa télécommande).",
+        "de": "Der Projektor hat den Betriebszustand geändert (z. B. per Fernbedienung).",
+        "es": "El proyector cambió de estado (por ejemplo con su mando)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Projector",
+            "fr": "Vidéoprojecteur",
+            "de": "Projektor",
+            "es": "Proyector"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "power",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "An",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "power",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state (on/off)",
+            "fr": "Nouvel état (on/off)",
+            "de": "Neuer Zustand (on/off)",
+            "es": "Nuevo estado (on/off)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "source_changed",
+      "label": {
+        "en": "Input changed",
+        "fr": "Entrée changée",
+        "de": "Eingang gewechselt",
+        "es": "Entrada cambiada"
+      },
+      "description": {
+        "en": "The projector switched to another input.",
+        "fr": "Le vidéoprojecteur est passé sur une autre entrée.",
+        "de": "Der Projektor ist auf einen anderen Eingang gewechselt.",
+        "es": "El proyector cambió a otra entrada."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Projector",
+            "fr": "Vidéoprojecteur",
+            "de": "Projektor",
+            "es": "Proyector"
+          }
+        },
+        {
+          "key": "source",
+          "type": "select",
+          "label": {
+            "en": "Input",
+            "fr": "Entrée",
+            "de": "Eingang",
+            "es": "Entrada"
+          },
+          "options": [
+            {
+              "value": "hdmi1",
+              "label": {
+                "en": "HDMI 1",
+                "fr": "HDMI 1",
+                "de": "HDMI 1",
+                "es": "HDMI 1"
+              }
+            },
+            {
+              "value": "hdmi2",
+              "label": {
+                "en": "HDMI 2",
+                "fr": "HDMI 2",
+                "de": "HDMI 2",
+                "es": "HDMI 2"
+              }
+            },
+            {
+              "value": "vga",
+              "label": {
+                "en": "VGA / RGB",
+                "fr": "VGA / RVB",
+                "de": "VGA / RGB",
+                "es": "VGA / RGB"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "source",
+          "type": "string",
+          "label": {
+            "en": "Input",
+            "fr": "Entrée",
+            "de": "Eingang",
+            "es": "Entrada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "projector_unreachable",
+      "label": {
+        "en": "Projector unreachable",
+        "fr": "Vidéoprojecteur injoignable",
+        "de": "Projektor nicht erreichbar",
+        "es": "Proyector inaccesible"
+      },
+      "description": {
+        "en": "The projector stopped answering on the network.",
+        "fr": "Le vidéoprojecteur ne répond plus sur le réseau.",
+        "de": "Der Projektor antwortet im Netzwerk nicht mehr.",
+        "es": "El proyector dejó de responder en la red."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Projector",
+            "fr": "Vidéoprojecteur",
+            "de": "Projektor",
+            "es": "Proyector"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "brand",
+          "type": "string",
+          "label": {
+            "en": "Brand",
+            "fr": "Marque",
+            "de": "Marke",
+            "es": "Marca"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_power",
+      "label": {
+        "en": "Switch the projector on or off",
+        "fr": "Allumer ou éteindre le vidéoprojecteur",
+        "de": "Projektor ein- oder ausschalten",
+        "es": "Encender o apagar el proyector"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Sends the power command to the projector.",
+        "fr": "Envoie la commande d'alimentation au vidéoprojecteur.",
+        "de": "Sendet den Ein-/Aus-Befehl an den Projektor.",
+        "es": "Envía el comando de encendido al proyector."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
+          "key": "state",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "An",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "power",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Powered on",
+            "fr": "Allumé",
+            "de": "Eingeschaltet",
+            "es": "Encendido"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_source",
+      "label": {
+        "en": "Select the projector input",
+        "fr": "Choisir l'entrée du vidéoprojecteur",
+        "de": "Projektor-Eingang wählen",
+        "es": "Elegir la entrada del proyector"
+      },
+      "description": {
+        "en": "Switches the projector to the chosen input.",
+        "fr": "Passe le vidéoprojecteur sur l'entrée choisie.",
+        "de": "Schaltet den Projektor auf den gewählten Eingang.",
+        "es": "Cambia el proyector a la entrada elegida."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "source",
+          "type": "select",
+          "label": {
+            "en": "Input",
+            "fr": "Entrée",
+            "de": "Eingang",
+            "es": "Entrada"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "hdmi1",
+              "label": {
+                "en": "HDMI 1",
+                "fr": "HDMI 1",
+                "de": "HDMI 1",
+                "es": "HDMI 1"
+              }
+            },
+            {
+              "value": "hdmi2",
+              "label": {
+                "en": "HDMI 2",
+                "fr": "HDMI 2",
+                "de": "HDMI 2",
+                "es": "HDMI 2"
+              }
+            },
+            {
+              "value": "vga",
+              "label": {
+                "en": "VGA / RGB",
+                "fr": "VGA / RVB",
+                "de": "VGA / RGB",
+                "es": "VGA / RGB"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "source",
+          "type": "string",
+          "label": {
+            "en": "Selected input",
+            "fr": "Entrée choisie",
+            "de": "Gewählter Eingang",
+            "es": "Entrada elegida"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_status",
+      "label": {
+        "en": "Refresh the projector status",
+        "fr": "Rafraîchir l'état du vidéoprojecteur",
+        "de": "Projektorstatus aktualisieren",
+        "es": "Actualizar el estado del proyector"
+      },
+      "description": {
+        "en": "Reads the projector now instead of waiting for the next poll.",
+        "fr": "Lit le vidéoprojecteur maintenant, sans attendre la prochaine interrogation.",
+        "de": "Liest den Projektor sofort, ohne die nächste Abfrage abzuwarten.",
+        "es": "Lee el proyector ahora, sin esperar al próximo sondeo."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "reachable",
+          "type": "boolean",
+          "label": {
+            "en": "Reachable",
+            "fr": "Joignable",
+            "de": "Erreichbar",
+            "es": "Accesible"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "projector_status",
+      "label": {
+        "en": "Projector",
+        "fr": "Vidéoprojecteur",
+        "de": "Projektor",
+        "es": "Proyector"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Projector state, input, lamp hours and power/input shortcuts.",
+        "fr": "État du vidéoprojecteur, entrée, heures de lampe et raccourcis.",
+        "de": "Projektorstatus, Eingang, Lampenstunden und Schnellzugriffe.",
+        "es": "Estado del proyector, entrada, horas de lámpara y accesos directos."
+      },
+      "icon": "monitor",
       "action_timeout_seconds": 15
     }
   ]

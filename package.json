@@ -2,7 +2,7 @@
   "name": "gladys-benq-optoma-serie-ip",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "BenQ and Optoma projectors integration for Gladys Assistant (local TCP control).",
   "type": "module",
   "main": "index.js",
   "scripts": {
