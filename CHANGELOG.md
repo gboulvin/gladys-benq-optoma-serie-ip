@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-03
+
 ## [1.1.0] - 2026-12-03
 
 ### Added
@@ -26,5 +28,6 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, weather driver and demo scenes/widget of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-benq-optoma-serie-ip/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-benq-optoma-serie-ip/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/gboulvin/gladys-benq-optoma-serie-ip/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gboulvin/gladys-benq-optoma-serie-ip/releases/tag/v1.1.0
