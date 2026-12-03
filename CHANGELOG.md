@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - First version of the BenQ / Optoma (série/IP) integration: local control (TCP) of BenQ and Optoma projectors, with power, picture mute, input and lamp hours.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, weather driver and demo scenes/widget of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-benq-optoma-serie-ip/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-benq-optoma-serie-ip/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-benq-optoma-serie-ip/releases/tag/v1.1.0
